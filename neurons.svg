@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 132" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a3c8e1"/></pattern>
+    <radialGradient id="light"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="haze"><ellipse cx="180" cy="70" rx="202" ry="90" fill="url(#light)"/></mask>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#ecfdff"/><stop offset="1" stop-color="#93d6ee"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#109cca"/><stop offset="1" stop-color="#004f89"/></linearGradient>
+    <linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#40dbd8"/><stop offset="1" stop-color="#008798"/></linearGradient>
+  </defs>
+  <rect width="360" height="132" fill="url(#grid)" mask="url(#haze)"/>
+  <g stroke="#99c9e2" stroke-width="1.1">
+    <path d="M39 35h60M39 70h60M39 105h60M254 53h67M254 87h67"/>
+  </g>
+  <g stroke="#3f91bc" stroke-width="1.05" opacity=".64">
+      <path d="M99 35L151 22M99 35L151 54M99 35L151 86M99 35L151 118M99 70L151 22M99 70L151 54M99 70L151 86M99 70L151 118M99 105L151 22M99 105L151 54M99 105L151 86M99 105L151 118"/>
+      <path d="M151 22L203 37M151 22L203 70M151 22L203 103M151 54L203 37M151 54L203 70M151 54L203 103M151 86L203 37M151 86L203 70M151 86L203 103M151 118L203 37M151 118L203 70M151 118L203 103"/>
+      <path d="M203 37L254 53M203 37L254 87M203 70L254 53M203 70L254 87M203 103L254 53M203 103L254 87"/>
+  </g>
+  <path stroke="#0085af" stroke-width="1.9" d="M99 35 151 54 203 37 254 87M99 105 151 86 203 70 254 53"/>
+  <g stroke="#fff" stroke-width="1.6">
+    <circle cx="99" cy="35" r="6" fill="url(#aqua)"/>
+    <circle cx="99" cy="70" r="6" fill="url(#blue)"/>
+    <circle cx="99" cy="105" r="6" fill="url(#blue)"/>
+    <circle cx="151" cy="22" r="6.8" fill="url(#blue)"/>
+    <circle cx="151" cy="54" r="6.8" fill="url(#blue)"/>
+    <circle cx="151" cy="86" r="6.8" fill="url(#aqua)"/>
+    <circle cx="151" cy="118" r="6.8" fill="url(#blue)"/>
+    <circle cx="203" cy="37" r="6" fill="url(#blue)"/>
+    <circle cx="203" cy="70" r="6" fill="url(#aqua)"/>
+    <circle cx="203" cy="103" r="6" fill="url(#blue)"/>
+    <circle cx="254" cy="53" r="6" fill="url(#aqua)"/>
+    <circle cx="254" cy="87" r="6" fill="url(#blue)"/>
+  </g>
+  <path d="M57 35h7l2-6 2 12 3-19 2 13h6" stroke="#008baf" stroke-width="1.5"/><path d="M48 70h7l2-6 2 12 3-19 2 13h6" stroke="#008baf" stroke-width="1.5"/><path d="M66 105h7l2-6 2 12 3-19 2 13h6" stroke="#008baf" stroke-width="1.5"/><path d="M271 53h7l2-6 2 12 3-19 2 13h6" stroke="#008baf" stroke-width="1.5"/><path d="M286 87h7l2-6 2 12 3-19 2 13h6" stroke="#008baf" stroke-width="1.5"/>
+</svg>

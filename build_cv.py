@@ -139,7 +139,7 @@ top = dated_row(top + 9, "Search and Rescue Pilot", "Turkish Air Force", "2002 -
 
 top = section(top + 19, "Research and patents")
 top = paragraph(top, "Published a low-energy method for estimating electric vehicle battery state in <i>IEEE Transactions on Transportation Electrification</i> (2026).")
-top = paragraph(top + 6, "Named inventor on three granted Turkish battery patents. The latest of three applications filed in 2026 covers a digital receiver with a spiking front end (TR 2026/021734).")
+top = paragraph(top + 6, "Named inventor on three registered Turkish battery patents. Additional applications are pending in Türkiye, and three are pending under the Patent Cooperation Treaty (PCT).")
 
 top = section(top + 19, "Education")
 top = dated_row(top, "PhD, Electrical and Electronics Engineering", "İnönü University", "2022", compact=True)

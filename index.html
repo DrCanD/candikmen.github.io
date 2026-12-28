@@ -1,1504 +1,459 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İsmail Can Dikmen | Neuromorphic Computing &amp; Intelligent Systems</title>
-<meta name="description" content="Can Dikmen, Assistant Professor at İstinye Üniversitesi. Research in neuromorphic computing, spiking neural networks, battery management systems, and FPGA-based edge AI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    /* IEEE brand palette — Dark Blue 002855, IEEE Blue 00629B, Cyan 00B5E2 */
-    --bg-primary: #f4f7fb;
-    --bg-secondary: #e9eff6;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f6fafe;
-    --accent: #00629B;          /* IEEE Blue */
-    --accent-2: #00B5E2;        /* IEEE Cyan (decorative only) */
-    --accent-dark: #002855;     /* IEEE Dark Blue */
-    --accent-dim: rgba(0, 98, 155, 0.07);
-    --accent-glow: rgba(0, 181, 226, 0.14);
-    --text-primary: #002855;    /* IEEE Dark Blue */
-    --text-secondary: #4f6079;
-    --text-muted: #646d82;
-    --border: rgba(0, 40, 85, 0.12);
-    --border-accent: rgba(0, 98, 155, 0.30);
-    --shadow-card: 0 1px 2px rgba(0,40,85,0.05), 0 6px 20px rgba(0,40,85,0.07);
-    --shadow-card-hover: 0 4px 8px rgba(0,40,85,0.07), 0 14px 36px rgba(0,40,85,0.12);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-  }
-
-  body {
-    font-family: 'Manrope', sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(244, 247, 251, 0.82);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    transition: box-shadow 0.3s;
-  }
-  nav.scrolled { box-shadow: 0 4px 24px rgba(0,40,85,0.09); }
-  .nav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .nav-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.25rem;
-    color: var(--text-primary);
-    text-decoration: none;
-    letter-spacing: -0.02em;
-  }
-  .nav-links { display: flex; gap: 0.25rem; }
-  .nav-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.4rem 0.75rem;
-    border-radius: 6px;
-    transition: all 0.2s;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-  .nav-links a:hover {
-    color: var(--text-primary);
-    background: var(--accent-dim);
-  }
-  .nav-hamburger {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text-primary);
-    cursor: pointer;
-    padding: 0.5rem;
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 5rem 2rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .section-label::before {
-    content: '';
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.2rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    color: var(--text-primary);
-  }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding-top: 64px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    right: -200px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 4rem;
-    align-items: center;
-  }
-  .hero-text h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 3.5rem;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-  }
-  .hero-text h1 span {
-    display: block;
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    letter-spacing: 0;
-    margin-top: 0.75rem;
-    line-height: 1.6;
-  }
-  .hero-tagline {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
-    max-width: 560px;
-    margin-bottom: 2rem;
-  }
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-  .badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 0.35rem 0.85rem;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    letter-spacing: 0.04em;
-  }
-  .badge.accent {
-    border-color: var(--border-accent);
-    color: var(--accent);
-    background: var(--accent-dim);
-  }
-  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .hero-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    transition: all 0.25s;
-  }
-  .hero-links a:hover {
-    color: var(--accent);
-    border-color: var(--border-accent);
-    background: var(--accent-dim);
-  }
-  .hero-photo {
-    position: relative;
-  }
-  .photo-frame {
-    width: 280px;
-    height: 340px;
-    border-radius: 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    position: relative;
-  }
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .photo-frame .placeholder-text {
-    text-align: center;
-    padding: 2rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-  }
-  .photo-accent {
-    position: absolute;
-    bottom: -12px;
-    right: -12px;
-    width: 100px;
-    height: 100px;
-    border: 1px solid var(--border-accent);
-    border-radius: 12px;
-    z-index: -1;
-  }
-
-  /* ── RESEARCH ── */
-  .research-areas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
-  .research-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.75rem;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .research-card:hover {
-    border-color: var(--border-accent);
-    background: var(--bg-card-hover);
-    transform: translateY(-2px);
-  }
-  .research-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .research-card:hover::after { opacity: 1; }
-  .research-icon {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-  }
-  .research-card h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.15rem;
-    font-weight: 400;
-    margin-bottom: 0.65rem;
-  }
-  .research-card p {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-
-  /* ── PUBLICATIONS ── */
-  .pub-list { margin-top: 2rem; }
-  .pub-item {
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 60px 1fr;
-    gap: 1.25rem;
-    align-items: start;
-  }
-  .pub-year {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    padding-top: 0.15rem;
-  }
-  .pub-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-    line-height: 1.5;
-  }
-  .pub-authors {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.5rem;
-  }
-  .pub-venue {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-dim);
-    padding: 0.2rem 0.65rem;
-    border-radius: 100px;
-    display: inline-block;
-  }
-
-  /* ── TEACHING ── */
-  .teaching-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
-  .course-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    transition: all 0.3s;
-  }
-  .course-card:hover {
-    border-color: var(--border-accent);
-  }
-  .course-code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.08em;
-    margin-bottom: 0.5rem;
-  }
-  .course-card h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-  }
-  .course-card p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  /* ── INDUSTRY ── */
-  .timeline { margin-top: 2rem; position: relative; }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 27px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--border);
-  }
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 54px 1fr;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-    position: relative;
-  }
-  .timeline-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--bg-primary);
-    border: 2px solid var(--accent);
-    margin-top: 0.35rem;
-    justify-self: center;
-    z-index: 1;
-  }
-  .timeline-content h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-  }
-  .timeline-content .org {
-    font-size: 0.88rem;
-    color: var(--accent);
-    margin-bottom: 0.15rem;
-  }
-  .timeline-content .period {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    margin-bottom: 0.65rem;
-    letter-spacing: 0.04em;
-  }
-  .timeline-content p {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-
-  /* ── CV ── */
-  .cv-section {
-    text-align: center;
-    padding: 4rem 2rem;
-  }
-  .cv-box {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 3rem 4rem;
-  }
-  .cv-box p {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-  }
-  .btn-cv {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 0.75rem 2rem;
-    border-radius: 10px;
-    transition: all 0.25s;
-    letter-spacing: 0.02em;
-  }
-  .btn-cv:hover {
-    background: #004f7d;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 30px rgba(0, 98, 155, 0.30);
-  }
-
-  /* ── CONTACT ── */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: border-color 0.3s;
-  }
-  .contact-item:hover { border-color: var(--border-accent); }
-  .contact-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: var(--accent-dim);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .contact-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; }
-  .contact-label {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .contact-value {
-    font-size: 0.9rem;
-    color: var(--text-primary);
-  }
-  .contact-value a {
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .contact-value a:hover { color: var(--accent); }
-  .contact-map {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    min-height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .hero-text h1 { font-size: 2.5rem; }
-    .hero-photo { order: -1; justify-self: center; }
-    .photo-frame { width: 200px; height: 240px; }
-    .nav-links { display: none; }
-    .nav-hamburger { display: block; }
-    nav.open .nav-links {
-      display: flex;
-      flex-direction: column;
-      position: absolute;
-      top: 64px;
-      left: 0;
-      right: 0;
-      background: rgba(244, 247, 251, 0.97);
-      backdrop-filter: blur(20px);
-      padding: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .contact-grid { grid-template-columns: 1fr; }
-    #certifications > .container > div { grid-template-columns: 1fr !important; }
-    #teaching .research-card { margin-bottom: 1rem; }
-    h2 { font-size: 1.8rem; }
-    .pub-item { grid-template-columns: 1fr; }
-    .pub-year { display: inline-block; margin-bottom: 0.25rem; }
-    .cv-box { padding: 2rem; }
-    section { padding: 3.5rem 1.25rem; }
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .animate {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.3s; }
-  .delay-4 { animation-delay: 0.4s; }
-
-  /* ── LIGHT THEME DEPTH ──
-     On a light background, flat borders read as weak. Soft shadows give
-     the cards the separation that the dark theme got for free from contrast. */
-  .research-card,
-  .course-card,
-  .cv-box,
-  .contact-item,
-  .contact-map,
-  .photo-frame {
-    box-shadow: var(--shadow-card);
-  }
-  .research-card:hover,
-  .course-card:hover {
-    box-shadow: var(--shadow-card-hover);
-  }
-  /* Media/news thumbnails sit better with a hairline than a heavy frame */
-  #media .research-card img[src*="logo_"] { opacity: 0.85; }
-  .photo-frame { box-shadow: 0 10px 40px rgba(20,33,58,0.12); }
-
-  /* Side-by-side card: text left, square image right, equal heights */
-  .split-card { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: stretch; }
-  .split-card .split-text { padding: 1.85rem 2rem; display: flex; flex-direction: column; justify-content: center; }
-  .split-card .split-media { background: #004AAD; display: flex; align-items: center; justify-content: center; min-height: 100%; }
-  .split-card .split-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .split-card .split-media.cover { background: var(--bg-secondary); }
-  .split-card .split-media.cover img { object-fit: cover; }
-  .split-card .split-media.promo { background: linear-gradient(180deg, #0093C7 0%, #01729C 100%); }
-  @media (max-width: 768px) {
-    .split-card { grid-template-columns: 1fr !important; }
-    .split-card .split-media img { height: auto; max-height: 360px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İsmail Can Dikmen | Neuromorphic Computing &amp; Intelligent Systems</title>
+  <meta name="description" content="İsmail Can Dikmen, Assistant Professor at İstinye University. Research, publications and patents in spiking neural networks, battery management and FPGA-based edge AI.">
+  <meta name="theme-color" content="#00629b">
+  <link rel="canonical" href="https://candikmen.com/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://candikmen.com/">
+  <meta property="og:title" content="İsmail Can Dikmen | Electrical &amp; Electronics Engineering">
+  <meta property="og:description" content="Research in spiking neural networks, battery management and energy-efficient hardware at İstinye University, Istanbul.">
+  <meta property="og:image" content="https://candikmen.com/Foto_CanDikmen_Kare.jpeg">
+  <meta property="og:image:alt" content="İsmail Can Dikmen">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "İsmail Can Dikmen",
+    "alternateName": "Can Dikmen",
+    "jobTitle": "Assistant Professor",
+    "url": "https://candikmen.com/",
+    "image": "https://candikmen.com/Foto_CanDikmen_Kare.jpeg",
+    "worksFor": {"@type": "CollegeOrUniversity", "name": "İstinye University"},
+    "sameAs": ["https://orcid.org/0000-0002-7747-7777", "https://scholar.google.com/citations?user=c4OrnOQAAAAJ", "https://github.com/DrCanD", "https://www.linkedin.com/in/can-dikmen", "https://www.researchgate.net/profile/Ismail-Dikmen"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2 0 8.3 12 15l9-5v6h1.7V9L24 8.3zM5 13v4.6Q12 23 19 17.6V13l-7 3.8z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM6 8h1.7v10H6zm4 0h3.7a5 5 0 0 1 0 10H10zm1.6 1.5v7h2.1a3.5 3.5 0 1 0 0-7zM6.85 4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2Z"/></g></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM5 9h3v10H5zm1.5-4.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9h3v1.4c1.8-2.8 7-2.3 7 2.5V19h-3v-5.2c0-3-4-3.1-4 0V19h-3z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.22c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.46-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.46 11.46 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 0Z"/></symbol>
+  </svg>
 
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">CD</a>
-    <button class="nav-hamburger" onclick="this.closest('nav').classList.toggle('open')" aria-label="Menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="nav-links">
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#media">Media</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#industry">Industry</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <div class="hero-badges animate">
-          <span class="badge accent">IEEE Senior Member</span>
-          <span class="badge">Assistant Professor</span>
-          <span class="badge">IEEE Computer Society</span>
-          <span class="badge">IEEE ITSS</span>
-          <span class="badge">IEEE TEMS</span>
+  <header>
+    <nav class="wrap" id="navbar" aria-label="Main">
+      <a class="brand" href="#about"><img src="mark.svg" width="42" height="42" alt="">Can Dikmen</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="links" type="button">
+        Menu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+      <div id="links">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#patents">Patents</a>
+        <a href="#teaching">Teaching</a>
+        <details class="more">
+          <summary>More <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="sub">
+            <a href="#industry">Experience</a>
+            <a href="#certifications">Outreach &amp; talks</a>
+            <a href="#media">Media coverage</a>
+            <a href="#cv">Curriculum vitae</a>
+          </div>
+        </details>
+        <a class="button" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg> Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="wrap intro">
+        <div class="identity">
+          <p class="eyebrow">Assistant Professor <span></span> IEEE Senior Member</p>
+          <h1 id="name">İsmail Can <em>Dikmen</em></h1>
+          <p class="affiliation">Electrical &amp; Electronics Engineering <span>·</span> İstinye University</p>
         </div>
-        <h1 class="animate delay-1">
-          İsmail Can Dikmen
-          <span>Electrical &amp; Electronics Engineering · İstinye Üniversitesi, Istanbul</span>
-        </h1>
-        <p class="hero-tagline animate delay-2">
-          Building brain-inspired computing architectures for real-world engineering problems — from battery management on electric vehicles to fault detection in industrial systems. My work bridges spiking neural networks, FPGA hardware, and edge AI deployment.
-        </p>
-        <div class="hero-links animate delay-3">
-          <a href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            Google Scholar
-          </a>
-          <a href="https://orcid.org/0000-0002-7747-7777" target="_blank">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-            ORCID
-          </a>
-          <a href="https://www.linkedin.com/in/can-dikmen" target="_blank">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
+        <div class="portrait">
+          <div class="art" aria-hidden="true"></div>
+          <img src="Foto_CanDikmen_Kare.jpeg" width="1086" height="1086" alt="İsmail Can Dikmen" fetchpriority="high">
+        </div>
+        <div class="summary">
+          <p class="bio">I design spiking neural networks and energy-efficient hardware for real-time sensing. My work spans battery management in electric vehicles, radar signal processing and edge AI.</p>
+          <div class="actions">
+            <a class="button" href="#publications">View publications <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+            <a class="button secondary" href="CV_Dikmen.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"></use></svg> Download CV</a>
+          </div>
+          <div class="profiles"><a href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"></use></svg> Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-7747-7777" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#orcid"></use></svg> ORCID</a>
+        <a href="https://www.linkedin.com/in/can-dikmen" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"></use></svg> LinkedIn</a>
+        <a href="https://github.com/DrCanD" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg> GitHub</a></div>
         </div>
       </div>
-      <div class="hero-photo animate delay-4">
-        <div class="photo-frame">
-          <img src="Foto_CanDikmen_Kare.jpeg" alt="Can Dikmen">
-        </div>
-        <div class="photo-accent"></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- RESEARCH -->
-<section id="research">
-  <div class="container">
-    <div class="section-label">Research</div>
-    <h2>Research Interests</h2>
-    <p style="color: var(--text-secondary); max-width: 680px; margin-bottom: 0.5rem; font-size: 0.95rem;">
-      My research program sits at the intersection of neuromorphic engineering and industrial intelligent systems, with a focus on making spiking neural networks practical for safety-critical, energy-constrained applications.
-    </p>
-    <div class="research-areas">
-      <div class="research-card">
-        <div class="research-icon">⚡</div>
-        <h3>Spiking Neural Networks</h3>
-        <p>Event-driven neural architectures for temporal signal processing, including barrier-hazard dynamics, mixture-of-experts routing, and biologically-grounded information bottleneck theory.</p>
+    <section class="block wrap" id="research">
+      <h2>Research areas</h2>
+      <div class="areas">
+        <article>
+          <img src="neurons.svg" alt="" width="360" height="132">
+          <h3>Spiking neural networks</h3>
+          <p>I study how neurons encode signals over time, from hazard-based firing models to networks that select specialized experts for each input.</p>
+        </article>
+        <article>
+          <img src="cells.svg" alt="" width="360" height="132">
+          <h3>Battery management systems</h3>
+          <p>I combine neural models and battery physics to estimate charge and health in lithium-ion cells for electric vehicles and aircraft.</p>
+        </article>
+        <article>
+          <img src="chip.svg" alt="" width="360" height="132">
+          <h3>FPGA &amp; edge AI</h3>
+          <p>I implement spiking networks on FPGAs and measure the energy and latency of real-time inference on hardware such as the AMD Kria KV260.</p>
+        </article>
       </div>
-      <div class="research-card">
-        <div class="research-icon">🔋</div>
-        <h3>Battery Management Systems</h3>
-        <p>Neuromorphic and hybrid approaches to state-of-charge and state-of-health estimation in lithium-ion batteries for electric vehicles and eVTOL platforms.</p>
-      </div>
-      <div class="research-card">
-        <div class="research-icon">🔧</div>
-        <h3>FPGA &amp; Edge AI</h3>
-        <p>Hardware implementation of spiking neural networks on FPGA platforms (Xilinx Kria KV260) for real-time, low-power inference at the edge.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PUBLICATIONS -->
-<section id="publications" style="background: var(--bg-secondary);">
-  <div class="container">
-    <div class="section-label">Publications</div>
-    <h2>Selected Publications</h2>
-    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">
-      Full list available on <a href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank" style="color: var(--accent); text-decoration: none;">Google Scholar</a> and <a href="https://orcid.org/0000-0002-7747-7777" target="_blank" style="color: var(--accent); text-decoration: none;">ORCID</a>.
-    </p>
-    <div class="pub-list">
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
+      <aside class="grant" aria-label="Research grant">
+        <div><strong>TÜBİTAK 3501</strong><span>Career grant · 126E737</span></div>
         <div>
-          <div class="pub-title">Low-Energy Battery State Estimation for EVs Using Hybrid SNN-LSTM for Heterogeneous System-on-Chip Architectures</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong></div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/TTE.2026.3707653" target="_blank" style="color: var(--accent); text-decoration: none;">IEEE Transactions on Transportation Electrification, vol. 12, no. 5</a></span>
+          <h3>Real-Time Radar Micro-Doppler Classification at the Edge with Spiking Neural Networks and Measured Energy-Latency Benchmarking Against Neuromorphic Silicon</h3>
+          <p>Principal Investigator · İstinye University · Approved November 2026 · 18 months</p>
         </div>
+      </aside>
+    </section>
+
+    <section class="block pale" id="publications">
+      <div class="wrap">
+        <div class="heading">
+          <h2>Selected publications</h2>
+          <a class="text-link" href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank" rel="noopener">All on Google Scholar <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a>
+        </div>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/TTE.2026.3707653" target="_blank" rel="noopener">Low-Energy Battery-State Estimation for EVs Using Hybrid SNN-LSTM for Heterogeneous System-on-Chip Architectures <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong></p>
+            <p class="venue">IEEE Transactions on Transportation Electrification, vol. 12, no. 5</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ACCESS.2026.3699203" target="_blank" rel="noopener">A Physics-Guided Framework for Available Traction Power and In-Motion Charging <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong></p>
+            <p class="venue">IEEE Access</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.30939/ijastech..1845650" target="_blank" rel="noopener">A Review on Fundamentals, Applications, Challenges and Current Status of Spiking Automotive Electronics <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong></p>
+            <p class="venue">Int. J. Automotive Science and Technology (IJASTECH)</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.5152/electrica.2026.25028" target="_blank" rel="noopener">Comprehensive Modelling and Prediction of State of Health for 18650 Lithium Titanate Oxide, Lithium Manganese Oxide, and Lithium Iron Phosphate Batteries Using Machine Learning Algorithms <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>N. Yıldıran, <strong>İ. C. Dikmen</strong>, T. Karadağ</p>
+            <p class="venue">Electrica</p>
+          </div>
+        </article>
+        <details class="expand"><summary><span>Show 5 more publications</span><span>Show fewer publications</span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.55525/tjst.1812986" target="_blank" rel="noopener">Physics-Informed LSTM and EKF Fusion for Robust Battery SoC Estimation <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong>, A. Arı, T. Karadağ</p>
+            <p class="venue">Turkish J. Science and Technology</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2026</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/IDAP71869.2026.11727936" target="_blank" rel="noopener">An Adaptive Threshold Spiking Neural Network for Robust Surface-EMG Gesture Recognition under Fatigue and Noise <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>Z. Elveren, Y. K. Kaymakçı, Z. Bahat, <strong>İ. C. Dikmen</strong></p>
+            <p class="venue">IEEE Int. Artificial Intelligence and Data Processing Symp. (IDAP)</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2025</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ISQED65160.2025.11014446" target="_blank" rel="noopener">Battery State of Health Estimation Using LLM Framework <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>A. Yunusoğlu, D. Le, M. Işık, K. Tiwari, <strong>İ. C. Dikmen</strong>, T. Karadağ</p>
+            <p class="venue">IEEE Int. Symp. Quality Electronic Design (ISQED)</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2025</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ACCESS.2025.3548841" target="_blank" rel="noopener">Continuous Monitoring and Modeling of High-Frequency EM Pollution Using Cutting-Edge Regression Techniques <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong></p>
+            <p class="venue">IEEE Access</p>
+          </div>
+        </article>
+        <article class="paper">
+          <time>2022</time>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ACCESS.2022.3143040" target="_blank" rel="noopener">Electrical Method for Battery Chemical Composition Determination <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p><strong>İ. C. Dikmen</strong>, T. Karadağ</p>
+            <p class="venue">IEEE Access</p>
+          </div>
+        </article></details>
       </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
+    </section>
+
+    <section class="block wrap" id="patents">
+      <h2>Patents &amp; utility models</h2>
+      <ul class="patent-list">
+        <li><span>System and Method for Estimating Battery State of Charge and State of Health Using a Shared Spiking Neural Network Core</span><span class="status pending">Pending</span></li>
+        <li id="patent-2026-021734"><span>Baseband Interference Suppression Method and Receiver System with a Spiking Front End and Expert Selection Based on Physical Structure</span><span class="status pct">PCT pending</span></li>
+        <li><span>Hazard-Function-Based Spiking Neuron Family, Liquid Extension, and N-Island Heterogeneous Neuromorphic Processing System</span><span class="status pending">Pending</span></li>
+        <li><span>Event-Driven Neuromorphic Sentinel-Based Heterogeneous System-on-Chip and Operating Method for Battery State Estimation</span><span class="status pct">PCT pending</span></li>
+        <li><span>Neuromorphic Battery Management System (nBMS)</span><span class="status registered">Registered</span></li>
+        <li><span>IoT-Based Medical Smart Transport Thermos</span><span class="status pct">PCT pending</span></li>
+        <li><span>Adaptive, Modular, and Intelligent Battery Management System That Can Automatically Determine Battery Chemistry</span><span class="status registered">Registered</span></li>
+        <li><span>Hybrid and Electric Vehicle Battery Appraisal System and Method</span><span class="status pending">Pending</span></li>
+        <li><span>An Electronic Method of Determining Battery Chemistry for Lithium-Based Batteries</span><span class="status registered">Registered</span></li>
+      </ul>
+    </section>
+
+    <section class="block pale" id="teaching">
+      <div class="wrap split">
         <div>
-          <div class="pub-title">A Physics-Guided Framework for Available Traction Power and In-Motion Charging</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong></div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/ACCESS.2026.3699203" target="_blank" style="color: var(--accent); text-decoration: none;">IEEE Access</a></span>
+          <h2>Teaching</h2>
+          <p>I teach engineering courses in English and Turkish, from introductory electronics to graduate linear systems theory.</p>
+        </div>
+        <div class="rows"><details open><summary>Graduate courses <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><article><h3>Linear Systems Theory</h3><span class="meta">İSTİNYE UNIVERSITY · CURRENT</span><p>M.Sc. course based on Hespanha&#x27;s Linear Systems Theory, carried out with homework and individual MATLAB projects.</p></article>
+            <article><h3>AI &amp; Optimization Methods</h3><span class="meta">İNÖNÜ UNIVERSITY · 2022–2025</span><p>Machine learning fundamentals, metaheuristic optimization, neural network architectures, and engineering applications. Taught for three consecutive years.</p></article></div>
+        </details>
+        <details><summary>Undergraduate courses <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><article><h3>Signals &amp; Systems</h3><span class="meta">İSTİNYE UNIVERSITY · FULL-TIME</span><p>Continuous and discrete-time signals, LTI systems, Fourier and Laplace transforms, sampling theorem, filter design.</p></article>
+            <article><h3>Electronics I</h3><span class="meta">İSTİNYE UNIVERSITY · FULL-TIME</span><p>Diode circuits, BJT and MOSFET device physics, DC biasing, small-signal analysis, single-stage amplifier configurations.</p></article>
+            <article><h3>Electronics II</h3><span class="meta">İSTİNYE UNIVERSITY · FULL-TIME</span><p>Frequency response of BJT and MOSFET amplifiers, feedback and stability, oscillators, output stages, differential and multistage amplifiers, with a weekly PSpice-based laboratory.</p></article>
+            <article><h3>Digital Logic Design</h3><span class="meta">İSTİNYE UNIVERSITY · FULL-TIME</span><p>Number systems, Boolean algebra, logic minimization, combinational building blocks, programmable logic, sequential circuits and FSM design, with a weekly laboratory.</p></article>
+            <article><h3>Electric Vehicle Technologies</h3><span class="meta">YILDIZ TECHNICAL UNIVERSITY · PART-TIME LECTURER</span><p>EV powertrain architectures, battery systems, charging infrastructure, regenerative braking, and BMS fundamentals.</p></article>
+            <article><h3>Electric Vehicle Technologies</h3><span class="meta">TURGUT ÖZAL UNIVERSITY · INDUSTRY-ON-CAMPUS PROGRAM</span><p>Industry-academia collaboration program delivering EV technology curriculum to electrical engineering students.</p></article></div>
+        </details>
+        <details><summary>Associate degree courses <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><article><h3 class="meta">İNÖNÜ UNIVERSITY · ORGANIZED INDUSTRIAL ZONE VOCATIONAL SCHOOL · FULL-TIME · 2020–2023</h3><ul><li>Control Systems in Electric Vehicles</li><li>Automotive Electrical Systems</li><li>Automotive Electronics</li><li>Special Sensor Technologies</li><li>Basic Electronics</li><li>AC Circuit Analysis</li></ul></article>
+            <article><h3 class="meta">TURGUT ÖZAL UNIVERSITY · ARAPGİR VOCATIONAL SCHOOL · FULL-TIME · 2019–2020</h3><ul><li>Sensors &amp; Transducers</li><li>Automotive Electrical Systems</li><li>Automotive Electronics</li><li>Special Design Motors</li><li>Measurement Techniques</li></ul></article></div>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="block wrap split" id="industry">
+      <div>
+        <h2>Experience</h2>
+        <p>My path from aviation to academic research has taken me through public transit, battery technology and industrial R&amp;D.</p>
+      </div>
+      <div class="rows">
+        <details open><summary><span>Assistant Professor<small>İstinye University · Electrical and Electronics Engineering</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">JAN 2026–PRESENT</span><p>I lead research on neuromorphic energy systems and edge AI for safety-critical applications. I am the principal investigator of TÜBİTAK 3501 project 126E737.</p></div>
+        </details>
+        <details><summary><span>Mobility Technologies Lead<small>TEMSA Skoda Sabancı R&amp;D Center</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">JUN 2023–FEB 2025</span><p>Innovation tracking at Turkey&#x27;s first automotive R&amp;D center. Led cross-functional simulation projects across the full product range.</p></div>
+        </details>
+        <details><summary><span>Department Head &amp; Lecturer<small>İnönü University · Organized Industrial Zone Vocational School</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">2020–2023 · Electrical &amp; Energy Department Head (2021–2023)</span><p>Led the Electrical and Energy Department while teaching EV-focused courses. Supervised funded research projects. Established Turkey&#x27;s first virtual simulation laboratory for EV maintenance training.</p></div>
+        </details>
+        <details><summary><span>Co-Founder<small>SusTech R&amp;D</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">2018–2019 · TÜBİTAK 1512 TECHNO-ENTREPRENEURSHIP</span><p>Founded an R&amp;D startup focused on intelligent battery management systems. Secured TÜBİTAK 1512 funding and developed patented adaptive BMS technology.</p></div>
+        </details>
+        <details><summary><span>Chief Engineer<small>MOTAŞ — Malatya Metropolitan Transit Authority</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">2015–2017 · FLEET OPERATIONS &amp; MAINTENANCE</span><p>Oversaw all workshops including the trolleybus facility, managing vehicle maintenance, fleet electrification planning, and technical operations for the city&#x27;s public transit system. Supervised 56 employees and served as product owner for the ERP software development project.</p></div>
+        </details>
+        <details><summary><span>Search &amp; Rescue Pilot · Senior Captain<small>Turkish Air Force</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><span class="meta">2002–2014 · 1,029 FLIGHT HOURS · FIXED-WING &amp; ROTARY-WING</span><p>Commissioned as Pilot Lieutenant upon graduation from Flight School. Served as SAR pilot operating both jet and helicopter platforms. Deployed to Afghanistan under NATO ISAF as A-5/7 Plans, Exercise and Evaluation Officer (PXEO) at Kabul International Airport, serving under a U.S. Colonel. Awarded the NATO ISAF Medal. Completed MSc in Electronic Engineering (quadrotor flight control) during active service. Departed at the rank of Senior Captain.</p></div>
+        </details>
+        <details>
+          <summary>Honors &amp; professional service <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail">
+            <h3>First Prize — Most Innovative Scientific-Based Project</h3><p>RDCONF International Conference on Design, R&amp;D — for development of an intelligent battery management system for electric vehicles, 2021.</p>
+        <h3>NATO ISAF Medal</h3><p>Awarded for service during NATO International Security Assistance Force deployment in Afghanistan, 2011–2012.</p>
+            <h3>IEEE Senior Member</h3>
+            <p>IEEE Computer Society, IEEE Intelligent Transportation Systems Society and IEEE Technology and Engineering Management Society.</p>
+            <h3>Journal reviewer</h3>
+            <ul><li>IEEE Trans. Vehicular Technology</li>
+        <li>IEEE Trans. Automation Science and Engineering</li>
+        <li>IEEE Computing in Science and Engineering</li>
+        <li>IEEE Canadian J. Electrical and Computer Eng.</li>
+        <li>Elsevier ISA Transactions</li>
+        <li>Nature Portfolio Scientific Reports</li>
+        <li>Springer Electrical Engineering</li>
+        <li>Springer J. Intelligent &amp; Robotic Systems</li>
+        <li>IET Electrical Systems in Transportation</li>
+        <li>Taylor &amp; Francis Cybernetics and Systems</li>
+        <li>Springer J. Aeronautics and Space Technologies</li>
+        <li>Gazi University J. Faculty of Engineering</li></ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block pale" id="certifications">
+      <div class="wrap">
+        <h2>Outreach &amp; talks</h2>
+        <div class="events rows">
+          <details id="battery-soh-workshop" class="event" open>
+          <summary><img class="thumb" width="1228" height="1536" loading="lazy" decoding="async" src="IEEE_PES_Battery_SoH_Workshop_2026.jpg" alt=""><span>Battery State of Health Estimation Workshop<small>IEEE PES Student Branch · İstinye University · 27 Nov 2026</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="IEEE_PES_Battery_SoH_Workshop_2026.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1228" height="1536" loading="lazy" decoding="async" src="IEEE_PES_Battery_SoH_Workshop_2026.jpg" alt="Workshop participants with their instructor and students analyzing battery data in the computer lab"></a>
+            <div><p>I led an introductory lab on estimating battery state of health (SoH). We used Google Colab to explore NASA’s open cycling data for four 18650 lithium-ion cells. Students calculated SoH from the capacity measured at each discharge, then compared how different input features affected their model’s estimates.</p> <p><a href="https://www.linkedin.com/posts/can-dikmen_batarya-soh-bms-share-7533180350114697216-53a4/" target="_blank" rel="noopener">View the workshop on LinkedIn</a></p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1280" height="1488" loading="lazy" decoding="async" src="YazLiseStaj.jpg" alt=""><span>Young Scientists High School Summer Research Internship · Neuromorphic Algorithms<small>Research supervisor · İstinye University · Jul 2026</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="YazLiseStaj.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1280" height="1488" loading="lazy" decoding="async" src="YazLiseStaj.jpg" alt="With the three high school interns of the Neuromorphic Algorithms track at the Faculty of Engineering and Natural Sciences, İstinye University"></a>
+            <div><p>Two weeks of hands-on research with three high school students, Zeynep Elveren, Zeynep Bahat and Yusuf Kaymakçı, in the Neuromorphic Algorithms track of İstinye University's Genç Bilim İnsanları (Young Scientists) summer research internship, organized end to end by İstinye TTO. Each student took a spiking neural network study from problem formulation to a submitted conference manuscript. Two of the three were accepted: one is published in the proceedings of the 10th International Artificial Intelligence and Data Processing Symposium (IDAP 2026), and one was presented as a poster at the 30th IEEE High Performance Extreme Computing Conference (HPEC 2026).</p> <ul><li>An Adaptive Threshold Spiking Neural Network for Robust Surface-EMG Gesture Recognition under Fatigue and Noise <a href="https://doi.org/10.1109/IDAP71869.2026.11727936" target="_blank" rel="noopener"><span>IDAP 2026 · PUBLISHED</span></a></li><li>Subject-Independent Muscle Fatigue Detection from Surface EMG with a Spiking Neural Network and Verified FPGA RTL <span>HPEC 2026 · PRESENTED</span> <a href="https://ieee-hpec.org/wp-content/uploads/2026/09/233.pdf" target="_blank" rel="noopener">Proceedings PDF</a></li><li>Subject-Independent Evaluation of Spiking Neural Networks for Per-Minute Sleep Apnea Detection from Single-Lead ECG: Accuracy and Energy Trade-offs <span>CONTINUING AS A JOURNAL STUDY</span></li></ul> <p>In two weeks the students learned how to frame a question and revisit their methods when a result looked surprising. They also learned to check results that looked promising. The credit is theirs.</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1600" height="1066" loading="lazy" decoding="async" src="DataMedX_Hackathon.jpg" alt=""><span>DataMedX Hackathon 2 · İstinye University<small>Mentor · İstinye University · May 2026</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="DataMedX_Hackathon.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1600" height="1066" loading="lazy" decoding="async" src="DataMedX_Hackathon.jpg" alt="DataMedX Hackathon 2 at İstinye University"></a>
+            <div><p>Served as a mentor at DataMedX Hackathon 2, an İstinye University event where high-school students built AI and data-science solutions for healthcare on anonymized real-world clinical data over three days. <a href="https://aday.istinye.edu.tr/datamedx-hackathon" target="_blank" rel="noopener">Event page</a></p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="828" height="828" loading="lazy" decoding="async" src="ZeroTech_Academy.jpg" alt=""><span>ZeroTech Academy · EV &amp; Next-Generation Vehicle Technologies<small>TEMSA · 2024 rollout · 2025 published evaluation</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="ZeroTech_Academy.jpg" target="_blank" rel="noopener"><img class="event-photo" width="828" height="828" loading="lazy" decoding="async" src="ZeroTech_Academy.jpg" alt="ZeroTech Academy — EV and next-generation vehicle technologies training"></a>
+            <div><p>Designed and delivered ZeroTech Academy, TEMSA's EV and next-generation vehicle technologies program, together with Teoman Karadağ. About six months went into building the curriculum department by department, followed by six months of delivery across sites in three countries: the Adana plant and R&amp;D center, Istanbul, Germany, and France. Content spanned battery systems, electric powertrains, charging infrastructure, and next-generation vehicle architectures, reaching nine functional departments from R&amp;D through Sales (WE and EMEA), Operations, and support units.</p> <p>A quasi-experimental pre-test/post-test design used a validated instrument (expert-reviewed content validity, Cronbach's α &gt; 0.70). Average scores were 59.5/100 before training (315 responses) and 70.2/100 afterward (314 responses). The study reported the 18% gain as significant on a paired-sample t-test (t = 2.35, p = 0.019). Knowledge gain correlated with operational performance (r = 0.45, p &lt; 0.01), while a department-level ANOVA did not reach conventional statistical significance (F = 1.85, p = 0.055). Analysis ran in SPSS under ethics-committee approval, and the results were published in <a href="https://www.jebi-academic.org/index.php/jebi/article/view/132" target="_blank" rel="noopener">JEBI</a> (2025).</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1600" height="1312" loading="lazy" decoding="async" src="CHEP_2024.jpg" alt=""><span>CHEP 2024 · Computing in High Energy &amp; Nuclear Physics<small>Conference talk · Kraków, Poland · Oct 2024</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="CHEP_2024.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1600" height="1312" loading="lazy" decoding="async" src="CHEP_2024.jpg" alt="Presenting at CHEP 2024 in Kraków, Poland"></a>
+            <div><p>Presented at the 27th International Conference on Computing in High Energy &amp; Nuclear Physics (CHEP 2024) at Jagiellonian University, Kraków. The talk covered neuromorphic and hybrid neural-network models for particle physics, mapping spiking architectures onto FPGA hardware through HLS4ML for high-throughput, low-power inference. CHEP is the flagship venue for computing in high-energy and nuclear physics.</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1600" height="1200" loading="lazy" decoding="async" src="ARC_2024.jpg" alt=""><span>NEUROSEC: FPGA-Based Neuromorphic Audio Security<small>Conference talk · ARC 2024 · Aveiro, Portugal</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="ARC_2024.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1600" height="1200" loading="lazy" decoding="async" src="ARC_2024.jpg" alt="Presenting NEUROSEC at ARC 2024 in Aveiro, Portugal"></a>
+            <div><p>Presented NEUROSEC at the 20th International Symposium on Applied Reconfigurable Computing (ARC 2024) in Aveiro, Portugal. The work brings neuromorphic computing to audio security on FPGA, reaching a 94% threat-detection rate and holding up against FGSM and PGD adversarial attacks at a 5.39 dB SNR. The full paper appears in the ARC 2024 proceedings (<a href="https://doi.org/10.1007/978-3-031-55673-9_10" target="_blank" rel="noopener">Springer LNCS</a>, pp. 134–147).</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1179" height="1179" loading="lazy" decoding="async" src="Otomotiv_YazKampi_2024.jpg" alt=""><span>Electric and Hydrogen Vehicles: Past to Present<small>Invited talk · Otomotiv Yaz Kampı (OSD) · Jul 2024</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="Otomotiv_YazKampi_2024.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1179" height="1179" loading="lazy" decoding="async" src="Otomotiv_YazKampi_2024.jpg" alt="Otomotiv Yaz Kampı 2024 — talk on electric and hydrogen vehicles with Teoman Karadağ"></a>
+            <div><p>Invited speaker at the 4th Automotive Summer Camp (Otomotiv Yaz Kampı), the online program run by the Automotive Manufacturers Association of Türkiye (OSD) and supported by OİB. Delivered the session on the past-to-present arc of electric and hydrogen vehicles together with Teoman Karadağ, to university students exploring careers in the automotive industry. The camp draws the sector's leading manufacturers and reaches a large national student audience each year.</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1600" height="1200" loading="lazy" decoding="async" src="Yenisehir_EnerjiGunleri_2024.jpg" alt=""><span>Transport Technologies on the Journey to Zero Emission<small>Panel speaker · 2nd Yenişehir Energy Days · Mersin · Jan 2024</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="Yenisehir_EnerjiGunleri_2024.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1600" height="1200" loading="lazy" decoding="async" src="Yenisehir_EnerjiGunleri_2024.jpg" alt="2nd Yenişehir Energy Days, Mersin, January 2024: the panel on stage and a moment from the event"></a>
+            <div><p>Invited speaker in the first session of the panel "Geleceğin Enerjileri Yenişehir'de" (Future Energies in Yenişehir), held on 9 January 2024 at the Atatürk Cultural Center as part of the 2nd Yenişehir Energy Days of Mersin Yenişehir Municipality. The panel discussed hydrogen and electric vehicle technologies and their place in the vision of the city, with speakers from industry, universities and local government. The talk was given on behalf of TEMSA R&amp;D and covered the transport technologies on the road to zero emission. The two-day program also included an exhibition and workshops on hydrogen fuel cells, electric vehicle battery systems, micromobility and charging stations.</p></div>
+          </div>
+        </details>
+        <details class="event">
+          <summary><img class="thumb" width="1280" height="960" loading="lazy" decoding="async" src="UITP_Geneva_2016.jpg" alt=""><span>UITP Training Programme on Electric Buses<small>Certification · UITP Centre for Training · Geneva · Sep 2016</small></span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="event-body">
+            <a href="UITP_Geneva_2016.jpg" target="_blank" rel="noopener"><img class="event-photo" width="1280" height="960" loading="lazy" decoding="async" src="UITP_Geneva_2016.jpg" alt="UITP Training Programme on Electric Buses, Geneva — TOSA electric bus depot"></a>
+            <div><p>Completed the UITP Centre for Training programme on electric buses in Geneva, Switzerland (26–28 September 2016), including a technical visit to the city's TOSA flash-charging electric bus system.</p></div>
+          </div>
+        </details>
+        <details><summary>Training &amp; science outreach <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary>
+          <div class="detail"><h3>MathWorks professional training</h3><p>I completed seven courses at FİGES BuildUp Academy in 2023 covering MATLAB Fundamentals, Simulink Fundamentals, Simscape, Stateflow, Image Processing, MATLAB Coder, Embedded Coder.</p><h3>TÜBİTAK Bilim Söyleşileri</h3><p>In 2023 I gave an invited talk on intelligent transportation systems for school students in Darende, Malatya.</p></div>
+        </details>
         </div>
       </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
+    </section>
+
+    <section class="block wrap" id="media">
+      <h2>Media coverage</h2>
+      <div class="press-grid">
+        <article class="news"><img class="news-img" width="864" height="486" loading="lazy" decoding="async" src="BMS_Mainboard.jpg" alt="BMS Mainboard">
+          <div><span class="meta">NTV · 2021</span>
+            <h3><a href="https://www.ntv.com.tr/teknoloji/turkiyedeelektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirildi,M7VUzB7CSUmuXPyQ-XBFYA" target="_blank" rel="noopener"><span lang="tr">Türkiye&#x27;de elektrikli araç bataryası ve batarya sistemi geliştirildi</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>NTV reported on the team’s lithium iron phosphate cells and a battery management system that automatically identifies cell chemistry.</p>
+          </div>
+        </article>
+        <article class="news"><img class="news-img" width="2000" height="1250" loading="lazy" decoding="async" src="cnnturk_screenshot.png" alt="CNN Türk broadcast">
+          <div><span class="meta">CNN Türk · 2021 · TV broadcast</span>
+            <h3><span lang="tr">Elektrikli Araçlarda Kullanılacak</span></h3>
+            <p>Live television segment showing the BMS mainboard prototype, software interface demo, and battery laboratory at İnönü University.</p>
+          </div>
+        </article>
+        <article class="news"><img class="news-img" width="700" height="527" loading="lazy" decoding="async" src="Star_foto.jpg" alt="Research team with BMS hardware">
+          <div><span class="meta">Star · 2021</span>
+            <h3><a href="https://www.star.com.tr/teknoloji/elektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirdiler-haber-1618541/" target="_blank" rel="noopener"><span lang="tr">Elektrikli araç bataryası ve batarya sistemi geliştirdiler</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>The team presented battery management hardware that works with multiple cell chemistries.</p>
+          </div>
+        </article>
+        </div><details class="expand"><summary><span>Show 4 more stories</span><span>Show fewer stories</span> <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></summary><div class="press-grid">
+        <article class="news"><img class="news-img" width="700" height="466" loading="lazy" decoding="async" src="BMS_Boards.jpg" alt="BMS circuit boards">
+          <div><span class="meta">Anadolu Agency · 2021</span>
+            <h3><a href="https://www.aa.com.tr/tr/bilim-teknoloji/inonu-universitesinde-elektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirildi/2186167" target="_blank" rel="noopener"><span lang="tr">İnönü Üniversitesinde elektrikli araç bataryası ve batarya sistemi geliştirildi</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>Original wire story by Turkey&#x27;s state news agency covering TÜBİTAK-funded BMS development, syndicated to 10+ national outlets.</p>
+          </div>
+        </article>
+        <article class="news"><img class="news-img logo" width="600" height="300" loading="lazy" decoding="async" src="logo_haberler.jpg" alt="Haberler.com">
+          <div><span class="meta">Haberler.com · 2021</span>
+            <h3><a href="https://www.haberler.com/guncel/inonu-universitesinde-elektrikli-arac-bataryasi-ve-14016234-haberi/" target="_blank" rel="noopener"><span lang="tr">12 akademisyen batarya verimini %40 artırdı</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>Coverage highlighting the integrated system enabling simultaneous use of different battery chemistries in a single EV platform.</p>
+          </div>
+        </article>
+        <article class="news"><img class="news-img logo" width="600" height="300" loading="lazy" decoding="async" src="logo_busabah.jpg" alt="Bu Sabah Malatya">
+          <div><span class="meta">Bu Sabah Malatya · 2021</span>
+            <h3><a href="https://www.busabahmalatya.com/haber/13812078/ocak-ayinda-projeyi-tamamlamayi-planliyoruz" target="_blank" rel="noopener"><span lang="tr">&quot;Ocak Ayında Projeyi Tamamlamayı Planlıyoruz&quot;</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>In-depth interview on the second BMS prototype development timeline and planned integration into the university&#x27;s EV testbed.</p>
+          </div>
+        </article>
+        <article class="news"><img class="news-img" width="1280" height="720" loading="lazy" decoding="async" src="Lab_foto.webp" alt="EV Simulation Lab">
+          <div><span class="meta">Malatya Haber · 2021</span>
+            <h3><a href="https://malatyahaber.com/haber/417169" target="_blank" rel="noopener"><span lang="tr">Türkiye&#x27;de İlk Sanal Simülasyon Laboratuvarı</span> <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></h3>
+            <p>Coverage of Turkey&#x27;s first virtual simulation laboratory for EV maintenance training, featuring 5 vehicle platforms for hands-on assembly and diagnostics education.</p>
+          </div>
+        </article>
+        </div></details>
+    </section>
+
+    <section class="cv" id="cv">
+      <div class="wrap heading">
         <div>
-          <div class="pub-title">A Review on Fundamentals, Applications, Challenges and Current Status of Spiking Automotive Electronics</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong></div>
-          <span class="pub-venue"><a href="https://doi.org/10.30939/ijastech..1845650" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">Int. J. Automotive Science and Technology (IJASTECH)</a></span>
+          <h2>Curriculum vitae</h2>
+          <p>Education, experience and selected research in a one-page PDF.</p>
         </div>
+        <a class="button" href="CV_Dikmen.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"></use></svg> Download CV</a>
       </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
+    </section>
+
+    <section id="contact" class="block">
+      <div class="wrap contact-inner">
         <div>
-          <div class="pub-title">Comprehensive Modelling and Prediction of State of Health for 18650 Lithium Titanate Oxide, Lithium Manganese Oxide, and Lithium Iron Phosphate Batteries Using Machine Learning Algorithms</div>
-          <div class="pub-authors">N. Yıldıran, <strong>İ. C. Dikmen</strong>, T. Karadağ</div>
-          <span class="pub-venue"><a href="https://doi.org/10.5152/electrica.2026.25028" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">Electrica</a></span>
+          <h2>Contact</h2>
+          <a class="email" href="mailto:can.dikmen@istinye.edu.tr"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg> can.dikmen@istinye.edu.tr</a>
+          <div class="profiles"><a href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"></use></svg> Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-7747-7777" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#orcid"></use></svg> ORCID</a>
+        <a href="https://www.linkedin.com/in/can-dikmen" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"></use></svg> LinkedIn</a>
+        <a href="https://github.com/DrCanD" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg> GitHub</a><a href="https://www.researchgate.net/profile/Ismail-Dikmen" target="_blank" rel="noopener">ResearchGate <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a></div>
         </div>
+        <address>
+          <strong>Department of Electrical &amp; Electronics Engineering</strong><br>
+          İstinye University, Vadi Campus<br>
+          Ayazağa Mah., Azerbaycan Cad. (Vadi İstanbul 4A), Sarıyer, İstanbul, Türkiye.
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%B0stinye+%C3%9Cniversitesi+Vadi+Kamp%C3%BCs%C3%BC+Sar%C4%B1yer+Istanbul" target="_blank" rel="noopener">View on Google Maps <svg class="icon" aria-hidden="true"><use href="#ext"></use></svg></a>
+        </address>
       </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
-        <div>
-          <div class="pub-title">Physics-Informed LSTM and EKF Fusion for Robust Battery SoC Estimation</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong>, A. Arı, T. Karadağ</div>
-          <span class="pub-venue"><a href="https://doi.org/10.55525/tjst.1812986" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">Turkish J. Science and Technology</a></span>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
-        <div>
-          <div class="pub-title">An Adaptive Threshold Spiking Neural Network for Robust Surface-EMG Gesture Recognition under Fatigue and Noise</div>
-          <div class="pub-authors">Z. Elveren, Y. K. Kaymakçı, Z. Bahat, <strong>İ. C. Dikmen</strong></div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/IDAP71869.2026.11727936" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">IEEE Int. Artificial Intelligence and Data Processing Symp. (IDAP)</a></span>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="pub-year">2025</div>
-        <div>
-          <div class="pub-title">Battery State of Health Estimation Using LLM Framework</div>
-          <div class="pub-authors">A. Yunusoğlu, D. Le, M. Işık, K. Tiwari, <strong>İ. C. Dikmen</strong>, T. Karadağ</div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/ISQED65160.2025.11014446" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">IEEE Int. Symp. Quality Electronic Design (ISQED)</a></span>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="pub-year">2025</div>
-        <div>
-          <div class="pub-title">Continuous Monitoring and Modeling of High-Frequency EM Pollution Using Cutting-Edge Regression Techniques</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong></div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/ACCESS.2025.3548841" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">IEEE Access</a></span>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="pub-year">2022</div>
-        <div>
-          <div class="pub-title">Electrical Method for Battery Chemical Composition Determination</div>
-          <div class="pub-authors"><strong>İ. C. Dikmen</strong>, T. Karadağ</div>
-          <span class="pub-venue"><a href="https://doi.org/10.1109/ACCESS.2022.3143040" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">IEEE Access</a></span>
-        </div>
-      </div>
-
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1.5rem; font-style: italic;">
-        Selected peer-reviewed work. Full list, including conference papers and preprints, on Google Scholar and ORCID.
-      </p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 İsmail Can Dikmen</span>
+      <a href="#about">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
     </div>
-  </div>
-</section>
-
-<!-- MEDIA COVERAGE -->
-<section id="media">
-  <div class="container">
-    <div class="section-label">Media</div>
-    <h2>Media Coverage</h2>
-    <p style="color: var(--text-secondary); max-width: 680px; margin-bottom: 2rem; font-size: 0.95rem;">
-      Research featured across major Turkish national media outlets, including television broadcasts and news agencies.
-    </p>
- 
-    <div class="research-areas" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
- 
-      <a href="https://www.ntv.com.tr/teknoloji/turkiyedeelektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirildi,M7VUzB7CSUmuXPyQ-XBFYA" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="BMS_Mainboard.jpg" alt="BMS Mainboard" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid var(--border); height: 140px; object-fit: cover;">
-        <img src="logo_ntv.png" alt="NTV" style="height: 28px; margin-bottom: 0.75rem; opacity: 0.9;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">Türkiye'de elektrikli araç bataryası ve batarya sistemi geliştirildi</h3>
-        <p style="font-size: 0.8rem;">12 researchers achieved 40% efficiency increase in LFP batteries and developed an adaptive BMS capable of automatic cell chemistry identification.</p>
-      </a>
- 
-      <div class="research-card" style="grid-column: span 1;">
-        <img src="cnnturk_screenshot.png" alt="CNN Türk broadcast" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid var(--border); height: 140px; object-fit: cover;">
-        <img src="logo_cnnturk.svg" alt="CNN Türk" style="height: 22px; margin-bottom: 0.75rem; opacity: 0.9;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021 · TV BROADCAST</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">Elektrikli Araçlarda Kullanılacak</h3>
-        <p style="font-size: 0.8rem;">Live television segment showing the BMS mainboard prototype, software interface demo, and battery laboratory at İnönü University.</p>
-      </div>
- 
-      <a href="https://www.star.com.tr/teknoloji/elektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirdiler-haber-1618541/" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="Star_foto.jpg" alt="Research team with BMS hardware" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid var(--border); height: 140px; object-fit: cover;">
-        <img src="logo_star.png" alt="Star" style="height: 32px; margin-bottom: 0.75rem; opacity: 0.9;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">Elektrikli araç bataryası ve batarya sistemi geliştirdiler</h3>
-        <p style="font-size: 0.8rem;">Major national newspaper coverage of the multi-chemistry BMS hardware and patent application filed with TÜRKPATENT.</p>
-      </a>
- 
-      <a href="https://www.aa.com.tr/tr/bilim-teknoloji/inonu-universitesinde-elektrikli-arac-bataryasi-ve-batarya-sistemi-gelistirildi/2186167" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="BMS_Boards.jpg" alt="BMS circuit boards" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid var(--border); height: 140px; object-fit: cover;">
-        <img src="logo_aa.svg" alt="Anadolu Agency" style="height: 32px; margin-bottom: 0.75rem; opacity: 0.9;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">İnönü Üniversitesinde elektrikli araç bataryası ve batarya sistemi geliştirildi</h3>
-        <p style="font-size: 0.8rem;">Original wire story by Turkey's state news agency covering TÜBİTAK-funded BMS development, syndicated to 10+ national outlets.</p>
-      </a>
- 
-      <a href="https://www.haberler.com/guncel/inonu-universitesinde-elektrikli-arac-bataryasi-ve-14016234-haberi/" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="logo_haberler.jpg" alt="Haberler.com" style="height: 28px; margin-bottom: 0.75rem; opacity: 0.9; border-radius: 4px;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">12 akademisyen batarya verimini %40 artırdı</h3>
-        <p style="font-size: 0.8rem;">Coverage highlighting the integrated system enabling simultaneous use of different battery chemistries in a single EV platform.</p>
-      </a>
- 
-      <a href="https://www.busabahmalatya.com/haber/13812078/ocak-ayinda-projeyi-tamamlamayi-planliyoruz" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="logo_busabah.jpg" alt="Bu Sabah Malatya" style="height: 28px; margin-bottom: 0.75rem; opacity: 0.9; border-radius: 4px;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">"Ocak Ayında Projeyi Tamamlamayı Planlıyoruz"</h3>
-        <p style="font-size: 0.8rem;">In-depth interview on the second BMS prototype development timeline and planned integration into the university's EV testbed.</p>
-      </a>
- 
-      <a href="https://malatyahaber.com/haber/417169" target="_blank" class="research-card" style="text-decoration: none; cursor: pointer;">
-        <img src="Lab_foto.webp" alt="EV Simulation Lab" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid var(--border); height: 140px; object-fit: cover;">
-        <img src="logo_malatyahaber.png" alt="Malatya Haber" style="height: 24px; margin-bottom: 0.75rem; opacity: 0.9; border-radius: 4px;">
-        <div style="margin-bottom: 0.5rem;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted);">2021</span></div>
-        <h3 style="font-size: 0.9rem; font-weight: 600; font-family: 'Manrope', sans-serif;">Türkiye'de İlk Sanal Simülasyon Laboratuvarı</h3>
-        <p style="font-size: 0.8rem;">Coverage of Turkey's first virtual simulation laboratory for EV maintenance training, featuring 5 vehicle platforms for hands-on assembly and diagnostics education.</p>
-      </a>
- 
-    </div>
-  </div>
-</section>
-
-<!-- TEACHING -->
-<section id="teaching">
-  <div class="container">
-    <div class="section-label">Teaching</div>
-    <h2>Teaching Experience</h2>
-    <p style="color: var(--text-secondary); max-width: 680px; margin-bottom: 2.5rem; font-size: 0.95rem;">
-      Courses taught across four institutions at graduate, undergraduate, and associate degree levels. Instruction in both English and Turkish.
-    </p>
-
-    <!-- Graduate -->
-    <div style="margin-bottom: 2.5rem;">
-      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <span style="background: rgba(0, 132, 61, 0.12); color: #00843D; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 100px; letter-spacing: 0.06em;">GRADUATE</span>
-      </div>
-      <div class="teaching-grid">
-        <div class="course-card">
-          <div class="course-code">İSTİNYE UNIVERSITY · CURRENT</div>
-          <h3>Linear Systems Theory</h3>
-          <p>M.Sc. course based on Hespanha's Linear Systems Theory, carried out with homework and individual MATLAB projects.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">İNÖNÜ UNIVERSITY · 2022–2025</div>
-          <h3>AI &amp; Optimization Methods</h3>
-          <p>Machine learning fundamentals, metaheuristic optimization, neural network architectures, and engineering applications. Taught 3 consecutive years.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Undergraduate -->
-    <div style="margin-bottom: 2.5rem;">
-      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <span style="background: var(--accent-dim); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 100px; letter-spacing: 0.06em;">UNDERGRADUATE</span>
-      </div>
-      <div class="teaching-grid">
-        <div class="course-card">
-          <div class="course-code">İSTİNYE UNIVERSITY · FULL-TIME</div>
-          <h3>Signals &amp; Systems</h3>
-          <p>Continuous and discrete-time signals, LTI systems, Fourier and Laplace transforms, sampling theorem, filter design.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">İSTİNYE UNIVERSITY · FULL-TIME</div>
-          <h3>Electronics I</h3>
-          <p>Diode circuits, BJT and MOSFET device physics, DC biasing, small-signal analysis, single-stage amplifier configurations.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">İSTİNYE UNIVERSITY · FULL-TIME</div>
-          <h3>Electronics II</h3>
-          <p>Frequency response of BJT and MOSFET amplifiers, feedback and stability, oscillators, output stages, differential and multistage amplifiers, with a weekly PSpice-based laboratory.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">İSTİNYE UNIVERSITY · FULL-TIME</div>
-          <h3>Digital Logic Design</h3>
-          <p>Number systems, Boolean algebra, logic minimization, combinational building blocks, programmable logic, sequential circuits and FSM design, with a weekly laboratory.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">YILDIZ TECHNICAL UNIVERSITY · PART-TIME LECTURER</div>
-          <h3>Electric Vehicle Technologies</h3>
-          <p>EV powertrain architectures, battery systems, charging infrastructure, regenerative braking, and BMS fundamentals.</p>
-        </div>
-        <div class="course-card">
-          <div class="course-code">TURGUT ÖZAL UNIVERSITY · INDUSTRY-ON-CAMPUS PROGRAM</div>
-          <h3>Electric Vehicle Technologies</h3>
-          <p>Industry-academia collaboration program delivering EV technology curriculum to electrical engineering students.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Associate Degree -->
-    <div>
-      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-        <span style="background: rgba(119, 37, 131, 0.12); color: #772583; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 100px; letter-spacing: 0.06em;">ASSOCIATE DEGREE</span>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
-        <div class="research-card" style="padding: 1.5rem;">
-          <div class="course-code" style="margin-bottom: 1rem;">İNÖNÜ UNIVERSITY · ORGANIZED INDUSTRIAL ZONE VOCATIONAL SCHOOL · FULL-TIME · 2020–2023</div>
-          <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">Control Systems in Electric Vehicles</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">Automotive Electrical Systems</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">Automotive Electronics</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">Special Sensor Technologies</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">Basic Electronics</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid var(--accent);">AC Circuit Analysis</div>
-          </div>
-        </div>
-        <div class="research-card" style="padding: 1.5rem;">
-          <div class="course-code" style="margin-bottom: 1rem;">TURGUT ÖZAL UNIVERSITY · ARAPGİR VOCATIONAL SCHOOL · FULL-TIME · 2019–2020</div>
-          <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid #772583;">Sensors &amp; Transducers</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid #772583;">Automotive Electrical Systems</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid #772583;">Automotive Electronics</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid #772583;">Special Design Motors</div>
-            <div style="font-size: 0.88rem; font-weight: 600; padding-left: 0.75rem; border-left: 2px solid #772583;">Measurement Techniques</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- INDUSTRY & PATENTS -->
-
-<!-- CERTIFICATIONS & OUTREACH -->
-<section id="certifications" style="background: var(--bg-secondary);">
-  <div class="container">
-    <div class="section-label">Professional Development</div>
-    <h2>Certifications &amp; Outreach</h2>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
-
-      <!-- MathWorks Training -->
-      <div class="research-card" style="padding: 2rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-          <span class="research-icon" style="font-size: 1.2rem; margin: 0;">⚙️</span>
-          <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">MathWorks Professional Training</h3>
-        </div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
-          7-course certification program via FİGES BuildUp Academy (2023), covering the full model-based design pipeline:
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-          <span class="badge">MATLAB Fundamentals</span>
-          <span class="badge">Simulink Fundamentals</span>
-          <span class="badge">Simscape</span>
-          <span class="badge">Stateflow</span>
-          <span class="badge">Image Processing</span>
-          <span class="badge">MATLAB Coder</span>
-          <span class="badge">Embedded Coder</span>
-        </div>
-      </div>
-
-      <!-- Outreach -->
-      <div class="research-card" style="padding: 2rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
-          <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🎓</span>
-          <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">Science Outreach</h3>
-        </div>
-        <div style="padding: 1rem; background: var(--accent-dim); border-radius: 10px; border: 1px solid var(--border-accent);">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.06em;">TÜBİTAK BİLİM SÖYLEŞİLERİ · 2023</div>
-          <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem;">Invited Speaker: Intelligent Transportation Systems</p>
-          <p style="font-size: 0.82rem; color: var(--text-secondary);">Public science talk for K-12 students organized by TÜBİTAK (The Scientific and Technological Research Council of Turkey), Darende, Malatya.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <article id="battery-soh-workshop" class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card" style="grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);">
-        <div class="split-text">
-          <h3>Battery State of Health Estimation Workshop</h3>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">İSTİNYE UNIVERSITY · IEEE PES STUDENT BRANCH · <time datetime="2026-11-27">27 NOV 2026</time></div>
-          <p>I led an introductory lab on estimating battery state of health (SoH). We used Google Colab to explore NASA’s open cycling data for four 18650 lithium-ion cells. Students calculated SoH from the capacity measured at each discharge, then compared how different input features affected their model’s estimates.</p>
-          <p style="margin-top: 0.75rem;"><a href="https://www.linkedin.com/posts/can-dikmen_batarya-soh-bms-share-7533180350114697216-53a4/" target="_blank" rel="noopener" style="color: var(--accent);">View the workshop on LinkedIn</a></p>
-        </div>
-        <div class="split-media" style="background: var(--bg-secondary);">
-          <img src="IEEE_PES_Battery_SoH_Workshop_2026.jpg" alt="Workshop participants with their instructor and students analyzing battery data in the computer lab" width="1228" height="1536" loading="lazy">
-        </div>
-      </div>
-    </article>
-
-    <!-- Genc Bilim Insanlari Lise Yaz Arastirma Staji 2026 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card" style="grid-template-columns: 0.96fr 1.04fr;">
-        <div class="split-media cover">
-          <img src="YazLiseStaj.jpg" alt="With the three high school interns of the Neuromorphic Algorithms track at the Faculty of Engineering and Natural Sciences, İstinye University" style="object-position: center 30%;">
-        </div>
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🧠</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">Young Scientists High School Summer Research Internship · Neuromorphic Algorithms</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">RESEARCH SUPERVISOR · İSTİNYE ÜNİVERSİTESİ · JUL 2026</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Two weeks of hands-on research with three high school students, Zeynep Elveren, Zeynep Bahat and Yusuf Kaymakçı, in the Neuromorphic Algorithms track of İstinye University's Genç Bilim İnsanları (Young Scientists) summer research internship, organized end to end by İstinye TTO. Each student took a spiking neural network study from problem formulation to a submitted conference manuscript. Two of the three were accepted: one is published in the proceedings of the 10th International Artificial Intelligence and Data Processing Symposium (IDAP 2026), and one was presented as a poster at the 30th IEEE High Performance Extreme Computing Conference (HPEC 2026).
-          </p>
-          <div style="display: flex; flex-direction: column; gap: 0.55rem; margin: 0.9rem 0;">
-            <div style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 0.75rem; border-left: 2px solid var(--accent);">An Adaptive Threshold Spiking Neural Network for Robust Surface-EMG Gesture Recognition under Fatigue and Noise <a href="https://doi.org/10.1109/IDAP71869.2026.11727936" target="_blank" rel="noopener" style="text-decoration: none;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--accent);">IDAP 2026 · PUBLISHED</span></a></div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 0.75rem; border-left: 2px solid var(--accent);">Subject-Independent Muscle Fatigue Detection from Surface EMG with a Spiking Neural Network and Verified FPGA RTL <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--accent);">HPEC 2026 · PRESENTED</span> <a href="https://ieee-hpec.org/wp-content/uploads/2026/09/233.pdf" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">Proceedings PDF</a></div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 0.75rem; border-left: 2px solid var(--accent);">Subject-Independent Evaluation of Spiking Neural Networks for Per-Minute Sleep Apnea Detection from Single-Lead ECG: Accuracy and Energy Trade-offs <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--accent);">CONTINUING AS A JOURNAL STUDY</span></div>
-          </div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            The titles do not read like high school work, and that was exactly the point. In two weeks the students learned scientific methodology by applying it directly: setting the question up right, and going back to the method when a result did not come out as expected. A result that looks good is not automatically a correct one; they saw this firsthand. The credit is theirs.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- DataMedX Hackathon -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <img src="DataMedX_Hackathon.jpg" alt="DataMedX Hackathon 2 at İstinye University" style="width: 100%; height: 300px; object-fit: cover; object-position: center 42%; display: block; border-bottom: 1px solid var(--border);">
-      <div style="padding: 1.5rem 2rem 2rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-          <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🧬</span>
-          <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">DataMedX Hackathon 2 · İstinye University</h3>
-        </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.06em;">MENTOR · İSTİNYE ÜNİVERSİTESİ · MAY 2026</div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary);">
-          Served as a mentor at DataMedX Hackathon 2, an İstinye University event where high-school students built AI and data-science solutions for healthcare on anonymized real-world clinical data over three days. <a href="https://aday.istinye.edu.tr/datamedx-hackathon" target="_blank" style="color: var(--accent); text-decoration: none;">Event page</a>
-        </p>
-      </div>
-    </div>
-
-        <!-- ZeroTech Academy -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card">
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🔋</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">ZeroTech Academy · EV &amp; Next-Generation Vehicle Technologies</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">DESIGN · DELIVERY · EVALUATION · TEMSA · <span style="white-space: nowrap;">2024 rollout</span> · <span style="white-space: nowrap;">2025 published evaluation</span></div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Designed and delivered ZeroTech Academy, TEMSA's EV and next-generation vehicle technologies program, together with Teoman Karadağ. About six months went into building the curriculum department by department, followed by six months of delivery across sites in three countries: the Adana plant and R&amp;D center, Istanbul, Germany, and France. Content spanned battery systems, electric powertrains, charging infrastructure, and next-generation vehicle architectures, reaching nine functional departments from R&amp;D through Sales (WE and EMEA), Operations, and support units.
-          </p>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; margin-top: 0.75rem;">
-            Effectiveness was measured, not assumed. A quasi-experimental pre-test/post-test design used a validated instrument (expert-reviewed content validity, Cronbach's α &gt; 0.70). Average scores were 59.5/100 before training (315 responses) and 70.2/100 afterward (314 responses). The study reported the 18% gain as significant on a paired-sample t-test (t = 2.35, p = 0.019). Knowledge gain correlated with operational performance (r = 0.45, p &lt; 0.01), while a department-level ANOVA did not reach conventional statistical significance (F = 1.85, p = 0.055). Analysis ran in SPSS under ethics-committee approval, and the results were published in <a href="https://www.jebi-academic.org/index.php/jebi/article/view/132" target="_blank" style="color: var(--accent); text-decoration: none;">JEBI</a> (2025).
-          </p>
-        </div>
-        <div class="split-media promo">
-          <img src="ZeroTech_Academy.jpg" alt="ZeroTech Academy — EV and next-generation vehicle technologies training">
-        </div>
-      </div>
-    </div>
-
-    <!-- ARC 2024 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card" style="grid-template-columns: 0.96fr 1.04fr;">
-        <div class="split-media cover">
-          <img src="ARC_2024.jpg" alt="Presenting NEUROSEC at ARC 2024 in Aveiro, Portugal">
-        </div>
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🔊</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">NEUROSEC: FPGA-Based Neuromorphic Audio Security</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">CONFERENCE TALK · ARC 2024 · AVEIRO, PORTUGAL</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Presented NEUROSEC at the 20th International Symposium on Applied Reconfigurable Computing (ARC 2024) in Aveiro, Portugal. The work brings neuromorphic computing to audio security on FPGA, reaching a 94% threat-detection rate and holding up against FGSM and PGD adversarial attacks at a 5.39 dB SNR. The full paper appears in the ARC 2024 proceedings (<a href="https://doi.org/10.1007/978-3-031-55673-9_10" target="_blank" style="color: var(--accent); text-decoration: none;">Springer LNCS</a>, pp. 134–147).
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHEP 2024 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card" style="grid-template-columns: 0.96fr 1.04fr;">
-        <div class="split-media cover">
-          <img src="CHEP_2024.jpg" alt="Presenting at CHEP 2024 in Kraków, Poland">
-        </div>
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">⚛️</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">CHEP 2024 · Computing in High Energy &amp; Nuclear Physics</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">CONFERENCE TALK · KRAKÓW, POLAND · OCT 2024</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Presented at the 27th International Conference on Computing in High Energy &amp; Nuclear Physics (CHEP 2024) at Jagiellonian University, Kraków. The talk covered neuromorphic and hybrid neural-network models for particle physics, mapping spiking architectures onto FPGA hardware through HLS4ML for high-throughput, low-power inference. CHEP is the flagship venue for computing in high-energy and nuclear physics.
-          </p>
-        </div>
-      </div>
-    </div>
-
-
-    
-    <!-- UITP Geneva 2016 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <img src="UITP_Geneva_2016.jpg" alt="UITP Training Programme on Electric Buses, Geneva — TOSA electric bus depot" style="width: 100%; height: 300px; object-fit: cover; object-position: center 40%; display: block; border-bottom: 1px solid var(--border);">
-      <div style="padding: 1.5rem 2rem 2rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-          <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🚌</span>
-          <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">UITP Training Programme on Electric Buses</h3>
-        </div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.06em;">CERTIFICATION · UITP CENTRE FOR TRAINING · GENEVA · SEP 2016</div>
-        <p style="font-size: 0.85rem; color: var(--text-secondary);">
-          Completed the UITP Centre for Training programme on electric buses in Geneva, Switzerland (26–28 September 2016), including a technical visit to the city's TOSA flash-charging electric bus system.
-        </p>
-      </div>
-    </div>
-
-    <!-- Otomotiv Yaz Kampi 2024 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card">
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">⚡</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">Electric and Hydrogen Vehicles: Past to Present</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">INVITED TALK · OTOMOTIV YAZ KAMPI (OSD) · JUL 2024</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Invited speaker at the 4th Automotive Summer Camp (Otomotiv Yaz Kampı), the online program run by the Automotive Manufacturers Association of Türkiye (OSD) and supported by OİB. Delivered the session on the past-to-present arc of electric and hydrogen vehicles together with Teoman Karadağ, to university students exploring careers in the automotive industry. The camp draws the sector's leading manufacturers and reaches a large national student audience each year.
-          </p>
-        </div>
-        <div class="split-media promo">
-          <img src="Otomotiv_YazKampi_2024.jpg" alt="Otomotiv Yaz Kampı 2024 — talk on electric and hydrogen vehicles with Teoman Karadağ">
-        </div>
-      </div>
-    </div>
-
-    <!-- Yenisehir Enerji Gunleri 2024 -->
-    <div class="research-card" style="padding: 0; margin-top: 2rem; overflow: hidden;">
-      <div class="split-card" style="grid-template-columns: 0.96fr 1.04fr;">
-        <div class="split-media" style="background: #002855;">
-          <img src="Yenisehir_EnerjiGunleri_2024.jpg" alt="2nd Yenişehir Energy Days, Mersin, January 2024: the panel on stage and a moment from the event" loading="lazy">
-        </div>
-        <div class="split-text">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
-            <span class="research-icon" style="font-size: 1.2rem; margin: 0;">🌱</span>
-            <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin: 0;">Transport Technologies on the Journey to Zero Emission</h3>
-          </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.06em;">INVITED PANEL SPEAKER · 2ND YENİŞEHİR ENERGY DAYS · MERSİN · JAN 2024</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
-            Invited speaker in the first session of the panel "Geleceğin Enerjileri Yenişehir'de" (Future Energies in Yenişehir), held on 9 January 2024 at the Atatürk Cultural Center as part of the 2nd Yenişehir Energy Days of Mersin Yenişehir Municipality. The panel discussed hydrogen and electric vehicle technologies and their place in the vision of the city, with speakers from industry, universities and local government. The talk was given on behalf of TEMSA R&amp;D and covered the transport technologies on the road to zero emission. The two-day program also included an exhibition and workshops on hydrogen fuel cells, electric vehicle battery systems, micromobility and charging stations.
-          </p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- INDUSTRY & SERVICE -->
-<section id="industry" style="background: var(--bg-secondary);">
-  <div class="container">
-    <div class="section-label">Industry &amp; Service</div>
-    <h2>Professional Experience</h2>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>Assistant Professor</h3>
-          <div class="org">İstinye University · Electrical and Electronics Engineering</div>
-          <div class="period">JAN 2026–PRESENT</div>
-          <p>Building an application-driven research program in neuromorphic energy systems and edge AI for safety-critical platforms. Principal investigator of TÜBİTAK 3501 project 126E737. Filed three patent applications in 2026, including two with İstinye University as assignee.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>Mobility Technologies Lead</h3>
-          <div class="org">TEMSA Skoda Sabancı R&amp;D Center</div>
-          <div class="period">JUN 2023–FEB 2025</div>
-          <p>Innovation tracking at Turkey's first automotive R&amp;D center. Led cross-functional simulation projects across the full product range.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>Department Head &amp; Lecturer</h3>
-          <div class="org">İnönü University · Organized Industrial Zone Vocational School</div>
-          <div class="period">2020–2023 · DEPT. HEAD: ELECTRICAL &amp; ENERGY (2021–2023)</div>
-          <p>Led the Electrical and Energy Department while teaching EV-focused courses. Supervised funded research projects. Established Turkey's first virtual simulation laboratory for EV maintenance training.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>Co-Founder</h3>
-          <div class="org">SusTech R&amp;D</div>
-          <div class="period">2018–2019 · TÜBİTAK 1512 TECHNO-ENTREPRENEURSHIP</div>
-          <p>Founded an R&amp;D startup focused on intelligent battery management systems. Secured TÜBİTAK 1512 funding and developed patented adaptive BMS technology.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>Chief Engineer</h3>
-          <div class="org">MOTAŞ — Malatya Metropolitan Transit Authority</div>
-          <div class="period">2015–2017 · FLEET OPERATIONS &amp; MAINTENANCE</div>
-          <p>Oversaw all workshops including the trolleybus facility, managing vehicle maintenance, fleet electrification planning, and technical operations for the city's public transit system. Supervised 56 employees and served as product owner for the ERP software development project.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot" style="border-color: #00843D;"></div>
-        <div class="timeline-content">
-          <h3>Search &amp; Rescue Pilot · Senior Captain</h3>
-          <div class="org">Turkish Air Force</div>
-          <div class="period">2002–2014 · 1,029 FLIGHT HOURS · FIXED-WING &amp; ROTARY-WING</div>
-          <p>Commissioned as Pilot Lieutenant upon graduation from Flight School. Served as SAR pilot operating both jet and helicopter platforms. Deployed to Afghanistan under NATO ISAF as A-5/7 Plans, Exercise and Evaluation Officer (PXEO) at Kabul International Airport, serving under a U.S. Colonel. Awarded the NATO ISAF Medal. Completed MSc in Electronic Engineering (quadrotor flight control) during active service. Departed at the rank of Senior Captain.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Research Grants -->
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem;">Research Grants</h3>
-      <div class="pub-list">
-        <div class="pub-item">
-          <div class="pub-year">2026</div>
-          <div>
-            <div class="pub-title">Real-Time Radar Micro-Doppler Classification at the Edge with Spiking Neural Networks and Measured Energy-Latency Benchmarking Against Neuromorphic Silicon</div>
-            <div class="pub-authors">Principal Investigator · İstinye University</div>
-            <span class="pub-venue">TÜBİTAK 3501 CAREER · PROJECT 126E737 · APPROVED NOV 2026 · 18 MONTHS</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Awards & Recognition -->
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem;">Awards &amp; Recognition</h3>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
-        <div class="research-card" style="padding: 1.5rem;">
-          <div style="font-size: 1.5rem; margin-bottom: 0.75rem;">🏆</div>
-          <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem;">First Prize — Most Innovative Scientific-Based Project</h3>
-          <p style="font-size: 0.82rem; color: var(--text-secondary);">RDCONF International Conference on Design, R&amp;D — for development of an intelligent battery management system for electric vehicles, 2021.</p>
-        </div>
-        <div class="research-card" style="padding: 1.5rem;">
-          <div style="font-size: 1.5rem; margin-bottom: 0.75rem;">🎖️</div>
-          <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem;">NATO ISAF Medal</h3>
-          <p style="font-size: 0.82rem; color: var(--text-secondary);">Awarded for service during NATO International Security Assistance Force deployment in Afghanistan, 2011–2012.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Journal Reviewer Service -->
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem;">Journal Reviewer</h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-        <span class="badge accent">IEEE Trans. Vehicular Technology</span>
-        <span class="badge accent">IEEE Trans. Automation Science and Engineering</span>
-        <span class="badge accent">IEEE Computing in Science and Engineering</span>
-        <span class="badge accent">IEEE Canadian J. Electrical and Computer Eng.</span>
-        <span class="badge">Elsevier ISA Transactions</span>
-        <span class="badge">Nature Portfolio Scientific Reports</span>
-        <span class="badge">Springer Electrical Engineering</span>
-        <span class="badge">Springer J. Intelligent &amp; Robotic Systems</span>
-        <span class="badge">IET Electrical Systems in Transportation</span>
-        <span class="badge">Taylor &amp; Francis Cybernetics and Systems</span>
-        <span class="badge">Springer J. Aeronautics and Space Technologies</span>
-        <span class="badge">Gazi University J. Faculty of Engineering</span>
-      </div>
-    </div>
-
-    <!-- Patents -->
-    <div style="margin-top: 3rem;">
-      <h3 style="font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem;">Patents</h3>
-
-      <div class="pub-list">
-        <div class="pub-item" id="patent-2026-021734">
-          <div class="pub-year">2026</div>
-          <div>
-            <div class="pub-title">Baseband Interference Suppression Method and Receiver System with a Spiking Front End and Expert Selection Based on Physical Structure</div>
-            <p class="pub-authors">The receiver converts incoming samples into events and uses the pattern of interference to select a correction. When the signal needs no correction, it passes through unchanged. <a href="https://www.linkedin.com/posts/can-dikmen_neuromorphiccomputing-wirelesscommunications-share-7533897367075545088-XhuX/" target="_blank" rel="noopener" style="color: var(--accent);">Read the patent announcement on LinkedIn</a></p>
-            <span class="pub-venue">TR 2026/021734 · TÜRKPATENT · Filed <time datetime="2026-11-26">26 Nov 2026</time> · 20 claims</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2026</div>
-          <div>
-            <div class="pub-title">Hazard-Function-Based Spiking Neuron Family, Liquid Extension, and N-Island Heterogeneous Neuromorphic Processing System</div>
-            <div class="pub-authors">İstinye University</div>
-            <span class="pub-venue">TR 2026/007632 · TÜRKPATENT · Filed 2026</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2026</div>
-          <div>
-            <div class="pub-title">Event-Driven Neuromorphic Sentinel-Based Heterogeneous System-on-Chip and Operating Method for Battery State Estimation</div>
-            <div class="pub-authors">İstinye University</div>
-            <span class="pub-venue">TR 2026/004809 · TÜRKPATENT · Filed 2026</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2025</div>
-          <div>
-            <div class="pub-title">Neuromorphic Battery Management System (nBMS)</div>
-            <div class="pub-authors">İ. C. Dikmen</div>
-            <span class="pub-venue">TR 2025/018585 · TÜRKPATENT · REGISTERED 2026</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2022</div>
-          <div>
-            <div class="pub-title">IoT-Based Medical Smart Transport Thermos</div>
-            <div class="pub-authors">İnönü University</div>
-            <span class="pub-venue">TR 2022/021732 · TÜRKPATENT</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2021</div>
-          <div>
-            <div class="pub-title">Adaptive, Modular, and Intelligent Battery Management System That Can Automatically Determine Battery Chemistry</div>
-            <div class="pub-authors">İnönü University</div>
-            <span class="pub-venue">TR 2021/018973 · TÜRKPATENT · REGISTERED 2026</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2021</div>
-          <div>
-            <div class="pub-title">Hybrid and Electric Vehicle Battery Appraisal System and Method</div>
-            <div class="pub-authors">İnönü University</div>
-            <span class="pub-venue">TR 2021/018933 · TÜRKPATENT</span>
-          </div>
-        </div>
-        <div class="pub-item">
-          <div class="pub-year">2021</div>
-          <div>
-            <div class="pub-title">An Electronic Method of Determining Battery Chemistry for Lithium-Based Batteries</div>
-            <div class="pub-authors">İnönü University</div>
-            <span class="pub-venue">TR 2021/005464 · TÜRKPATENT · REGISTERED 2025</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CV -->
-<section id="cv" class="cv-section">
-  <div class="section-label" style="justify-content: center;">Curriculum Vitae</div>
-  <h2>Download CV</h2>
-  <div class="cv-box">
-    <p>A one-page overview of my engineering experience, selected research and education.</p>
-    <a href="CV_Dikmen.pdf" class="btn-cv" download>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download CV (PDF)
-    </a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" style="background: var(--bg-secondary);">
-  <div class="container">
-    <div class="section-label">Contact</div>
-    <h2>Get in Touch</h2>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Office</div>
-            <div class="contact-value">Department of Electrical Electronics Engineering<br>İstinye University, Vadi Campus<br>Ayazağa Mah., Azerbaycan Cad. (Vadi İstanbul 4A), Sarıyer, İstanbul, Türkiye.</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">ORCID</div>
-            <div class="contact-value"><a href="https://orcid.org/0000-0002-7747-7777" target="_blank">0000-0002-7747-7777</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">ResearchGate</div>
-            <div class="contact-value"><a href="https://www.researchgate.net/profile/Ismail-Dikmen" target="_blank">ResearchGate</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Google Scholar</div>
-            <div class="contact-value"><a href="https://scholar.google.com/citations?user=c4OrnOQAAAAJ" target="_blank">Google Scholar</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">LinkedIn</div>
-            <div class="contact-value"><a href="https://www.linkedin.com/in/can-dikmen" target="_blank">LinkedIn</a></div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-map">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.2!2d28.9748278!3d41.1018753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab74f941d9733%3A0xd5de397c0f4275e7!2s%C4%B0stinye%20%C3%9Cniversitesi%20Ana%20Kamp%C3%BCs!5e0!3m2!1str!2str!4v1712187600000" width="100%" height="100%" style="border:0; border-radius: 12px; min-height: 240px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  &copy; 2026 Can Dikmen. All rights reserved.
-</footer>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Navbar scroll effect
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
-
-  // Close mobile menu on link click
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-    });
-  });
-
-  // Scroll animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  document.querySelectorAll('.research-card, .pub-item, .course-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-</script>
+  </footer>
 </body>
 </html>

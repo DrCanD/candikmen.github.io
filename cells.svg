@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 132" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a3c8e1"/></pattern>
+    <radialGradient id="light"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="haze"><ellipse cx="180" cy="70" rx="202" ry="90" fill="url(#light)"/></mask>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#ecfdff"/><stop offset="1" stop-color="#93d6ee"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#109cca"/><stop offset="1" stop-color="#004f89"/></linearGradient>
+    <linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#40dbd8"/><stop offset="1" stop-color="#008798"/></linearGradient>
+  </defs>
+  <rect width="360" height="132" fill="url(#grid)" mask="url(#haze)"/>
+  <defs><linearGradient id="case"><stop stop-color="#afd6ea"/><stop offset=".36" stop-color="#fff"/><stop offset=".7" stop-color="#e0f3ff"/><stop offset="1" stop-color="#8bc3e3"/></linearGradient></defs>
+  <ellipse cx="180" cy="108" rx="76" ry="10" fill="#aed6e4" opacity=".3"/>
+  <g stroke-width="1.25">
+    <path d="M23 81h32c27 0 38-27 79-27H242c23 0 28 17 42 17h46" stroke="#00a4bc" stroke-dasharray="3 4"/>
+    <path d="M30 98c17 0 19-18 28-28 19-21 35-20 51-26l29-14h96l14 5c42 16 43 66 82 66" stroke="#3a91be"/>
+    <g stroke="#008db4" fill="white"><circle cx="58" cy="70" r="3"/><circle cx="284" cy="71" r="3"/><circle cx="109" cy="44" r="3"/><circle cx="330" cy="101" r="3"/></g>
+  </g>
+  <g transform="translate(137 33)" stroke="#126795" stroke-width="1.45">
+    <path fill="url(#case)" d="M-19 0v63a19 7 0 0 0 38 0V0Z"/>
+    <path fill="url(#blue)" stroke="none" d="M-18 37a18 6 0 0 0 36 0v25a18 6 0 0 1-36 0Z"/>
+    <ellipse cy="37" rx="17.8" ry="6" fill="#68c5ee" stroke="none"/>
+    <path stroke="white" opacity=".45" stroke-width="3" d="M-12 9v50"/>
+    <ellipse rx="19" ry="7.5" fill="#dbf3ff"/>
+    <path fill="#64b3d6" d="M-8-6v5a8 3 0 0 0 16 0v-5Z"/>
+    <ellipse cy="-6" rx="8" ry="3" fill="#effaff"/>
+    <path d="M-4 16h8M0 12v8" stroke="#00629b" stroke-width="1.8"/>
+  </g>  <g transform="translate(223 33)" stroke="#126795" stroke-width="1.45">
+    <path fill="url(#case)" d="M-19 0v63a19 7 0 0 0 38 0V0Z"/>
+    <path fill="url(#aqua)" stroke="none" d="M-18 10a18 6 0 0 0 36 0v52a18 6 0 0 1-36 0Z"/>
+    <ellipse cy="10" rx="17.8" ry="6" fill="#49d5d4" stroke="none"/>
+    <path stroke="white" opacity=".45" stroke-width="3" d="M-12 9v50"/>
+    <ellipse rx="19" ry="7.5" fill="#dbf3ff"/>
+    <path fill="#64b3d6" d="M-8-6v5a8 3 0 0 0 16 0v-5Z"/>
+    <ellipse cy="-6" rx="8" ry="3" fill="#effaff"/>
+    <path d="M-4 16h8M0 12v8" stroke="white" stroke-width="1.8"/>
+  </g>  <g transform="translate(180 46)" stroke="#126795" stroke-width="1.45">
+    <path fill="url(#case)" d="M-19 0v63a19 7 0 0 0 38 0V0Z"/>
+    <path fill="url(#aqua)" stroke="none" d="M-18 23a18 6 0 0 0 36 0v39a18 6 0 0 1-36 0Z"/>
+    <ellipse cy="23" rx="17.8" ry="6" fill="#49d5d4" stroke="none"/>
+    <path stroke="white" opacity=".45" stroke-width="3" d="M-12 9v50"/>
+    <ellipse rx="19" ry="7.5" fill="#dbf3ff"/>
+    <path fill="#64b3d6" d="M-8-6v5a8 3 0 0 0 16 0v-5Z"/>
+    <ellipse cy="-6" rx="8" ry="3" fill="#effaff"/>
+    <path d="M-4 16h8M0 12v8" stroke="#00629b" stroke-width="1.8"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 132" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a3c8e1"/></pattern>
+    <radialGradient id="light"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="haze"><ellipse cx="180" cy="70" rx="202" ry="90" fill="url(#light)"/></mask>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#ecfdff"/><stop offset="1" stop-color="#93d6ee"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#109cca"/><stop offset="1" stop-color="#004f89"/></linearGradient>
+    <linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#40dbd8"/><stop offset="1" stop-color="#008798"/></linearGradient>
+  </defs>
+  <rect width="360" height="132" fill="url(#grid)" mask="url(#haze)"/>
+  <defs>
+    <g id="bus" stroke="#59a6ca" stroke-width="1.1">
+      <path d="M210 44l29-14h25l13-8h14M220 49l25-13h33l10-6h24M230 54l21-11h43l10-6h21M236 60l19-10h23l10 5h25M241 67l16-9h13l11 6h45"/>
+      <g fill="white" stroke="#008caa" stroke-width="1.4"><circle cx="291" cy="22" r="2.7"/><circle cx="312" cy="30" r="2"/><circle cx="325" cy="37" r="2.4"/><circle cx="313" cy="55" r="2"/></g>
+    </g>
+  </defs>
+  <use xlink:href="#bus"/><use xlink:href="#bus" transform="translate(360 0) scale(-1 1)"/>
+  <use xlink:href="#bus" transform="translate(0 140) scale(1 -1)"/><use xlink:href="#bus" transform="translate(360 140) scale(-1 -1)"/>
+  <g stroke="#005486" stroke-width="1.5">
+    <path d="M102 81l78 42 78-42-78-40Z" fill="#a1c7e1" stroke="none" opacity=".42"/>
+    <path d="M106 63v13l74 40 74-40V63Z" fill="#005584"/>
+    <path d="M180 103v13l74-40V63Z" fill="#008fb1"/>
+    <path stroke="#99e4f3" stroke-width="9" stroke-dasharray="1 6" stroke-linecap="butt" d="M110 72l68 36M182 108l68-36"/>
+    <path d="M106 63l74-39 74 39-74 40Z" fill="url(#edge)"/>
+    <path d="M123 63l57-30 57 30-57 31Z" stroke="#41a7c7"/>
+    <path d="M134 51v13l46 24 46-24V51Z" fill="#004575"/>
+    <path d="M180 75v13l46-24V51Z" fill="#007da7"/>
+    <path d="M134 51l46-24 46 24-46 24Z" fill="url(#blue)"/>
+  </g>
+  <g transform="matrix(1 .52 -1 .52 180 33)" stroke="#b2f5ff" stroke-width="1.25">
+    <rect width="34" height="34" rx="1.5" fill="#007bad"/>
+    <path d="M11 0v34M23 0v34M0 11h34M0 23h34"/>
+    <path d="M12 12h10v10H12Z" fill="#31e0d5" stroke="none"/>
+  </g>
+</svg>
