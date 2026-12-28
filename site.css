@@ -273,9 +273,10 @@ h1 em { font-style: normal; color: var(--blue) }
 .expand[open] summary { margin-bottom: 20px }
 .expand[open] summary span:first-child, .expand:not([open]) summary span:nth-child(2) { display: none }
 .patent-list { padding: 0; list-style: none; border-bottom: 1px solid var(--line) }
-.patent-list li { grid-template-columns: minmax(0,1fr) 146px; padding: 19px 0; align-items: center; color: #173857; font-size: 1.015rem; font-weight: 510; line-height: 1.55 }
+.patent-list li { grid-template-columns: minmax(0,1fr) 15rem; padding: 19px 0; align-items: center; color: #173857; font-size: 1.015rem; font-weight: 510; line-height: 1.55 }
 .patent-list li > :first-child { max-width: 875px }
-.status { display: inline-flex; align-items: center; gap: 8px; justify-self: end; padding: 5px 12px; font-size: .8rem; font-weight: 620; border-radius: 6px }
+.statuses { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px }
+.status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 5px 12px; font-size: .8rem; font-weight: 620; border-radius: 6px }
 .status::before { content: ""; height: 7px; width: 7px; border-radius: 50%; background: currentColor }
 .registered { color: #006861; background: #e1f6f1 }
 .pending { color: #4b5e71; background: #edf2f6 }
@@ -406,7 +407,8 @@ footer .icon { transform: rotate(-90deg) }
   .paper h3, .rows summary { font-size: 1.03rem }
   .paper p, .rows small { font-size: .86rem }
   .patent-list li { grid-template-columns: 1fr; gap: 9px }
-  .status { justify-self: start; font-size: .77rem; padding: 4px 9px }
+  .statuses { justify-content: flex-start }
+  .status { font-size: .77rem; padding: 4px 9px }
   .thumb { width: 65px; height: 64px }
   .event-body { grid-template-columns: 1fr; gap: 16px }
   .event-photo { object-position: center }
